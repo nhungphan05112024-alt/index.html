@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>FF Max Sensitivity Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #e5e7eb;
+  padding: 20px;
+}
+h1 {
+  text-align: center;
+  color: #22c55e;
+}
+.box {
+  background: #020617;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+label {
+  display: block;
+  margin-top: 10px;
+}
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  background: #22c55e;
+  font-size: 16px;
+  font-weight: bold;
+}
+.result {
+  margin-top: 10px;
+  background: #020617;
+  padding: 12px;
+  border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>FF MAX – ĐỘ NHẠY CHUẨN</h1>
+
+<div class="box">
+<label>DPI</label>
+<input type="number" id="dpi" value="560">
+
+<label>Tần số quét (Hz)</label>
+<select id="hz">
+  <option value="60">60Hz</option>
+  <option value="90" selected>90Hz</option>
+  <option value="120">120Hz</option>
+</select>
+
+<button onclick="calc()">TẠO ĐỘ NHẠY</button>
+</div>
+
+<div id="out" class="result"></div>
+
+<script>
+function calc() {
+  let dpi = document.getElementById("dpi").value;
+  let hz = document.getElementById("hz").value;
+
+  let base = dpi / 10;
+
+  let general = Math.min(100, base + hz * 0.25);
+  let reddot = general - 8;
+  let scope2x = general - 15;
+  let scope4x = general - 25;
+  let awm = general - 35;
+  let freelook = general - 5;
+
+  document.getElementById("out").innerHTML = `
+  🎯 <b>TỔNG QUAN:</b> ${general.toFixed(0)}<br>
+  🔴 <b>RED DOT:</b> ${reddot.toFixed(0)}<br>
+  🔍 <b>2X SCOPE:</b> ${scope2x.toFixed(0)}<br>
+  🔭 <b>4X SCOPE:</b> ${scope4x.toFixed(0)}<br>
+  🎯 <b>AWM:</b> ${awm.toFixed(0)}<br>
+  👀 <b>FREE LOOK:</b> ${freelook.toFixed(0)}
+  `;
+}
+</script>
+
+</body>
+</html>
